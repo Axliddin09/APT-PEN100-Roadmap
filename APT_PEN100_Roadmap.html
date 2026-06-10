@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>APT · PEN-100 Road Map</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500&display=swap');
+
+  :root {
+    --bg:        #0d0f14;
+    --surface:   #131720;
+    --card:      #181e2a;
+    --border:    #1e2840;
+    --accent:    #00d4aa;
+    --accent2:   #7c5cff;
+    --accent3:   #ff5c8a;
+    --warn:      #ffb347;
+    --text:      #e2e8f0;
+    --muted:     #64748b;
+    --green:     #22c55e;
+    --red:       #ef4444;
+    --yellow:    #f59e0b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d0f14 0%, #0e1829 50%, #0d0f14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,170,.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: .18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+  }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .tag.green { border-color: rgba(34,197,94,.3); color: var(--green); background: rgba(34,197,94,.06); }
+  .tag.purple { border-color: rgba(124,92,255,.3); color: #a78bfa; background: rgba(124,92,255,.06); }
+  .tag.red { border-color: rgba(239,68,68,.3); color: #f87171; background: rgba(239,68,68,.06); }
+  .tag.cyan { border-color: rgba(0,212,170,.3); color: var(--accent); background: rgba(0,212,170,.06); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 32px;
+    margin-bottom: 48px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+  .progress-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .bar-outer {
+    flex: 1; min-width: 200px;
+    height: 8px; background: var(--border);
+    border-radius: 99px; overflow: hidden;
+  }
+  .bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width .4s ease;
+  }
+  .progress-stat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* ── PHASE HEADER ── */
+  .phase {
+    margin-bottom: 48px;
+  }
+  .phase-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,170,.1);
+    border: 1px solid rgba(0,212,170,.25);
+    border-radius: 6px;
+    padding: 3px 8px;
+    letter-spacing: .1em;
+    flex-shrink: 0;
+  }
+  .phase-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .phase-badge {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── LESSON CARD ── */
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .lesson-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    transition: border-color .2s, transform .15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .lesson-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .lesson-card:hover { border-color: rgba(0,212,170,.3); transform: translateY(-2px); }
+  .lesson-card:hover::before { opacity: 1; }
+
+  .lesson-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .lesson-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .lesson-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    flex: 1;
+  }
+  .diff-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .diff-easy   { background: rgba(34,197,94,.12); color: var(--green); border: 1px solid rgba(34,197,94,.25); }
+  .diff-medium { background: rgba(245,158,11,.12); color: var(--yellow); border: 1px solid rgba(245,158,11,.25); }
+  .diff-hard   { background: rgba(239,68,68,.12); color: var(--red); border: 1px solid rgba(239,68,68,.25); }
+
+  .lesson-desc {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── SUBSECTIONS ── */
+  .section-block {
+    margin-bottom: 10px;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .chip-list {
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .chip {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+  }
+  .chip.tool  { border-color: rgba(124,92,255,.25); color: #a78bfa; background: rgba(124,92,255,.05); }
+  .chip.ctf   { border-color: rgba(0,212,170,.25); color: var(--accent); background: rgba(0,212,170,.05); }
+  .chip.hw    { border-color: rgba(255,92,138,.25); color: #fb7185; background: rgba(255,92,138,.05); }
+
+  /* ── VIDEO LINK ── */
+  .video-link {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: rgba(255,0,0,.06);
+    border: 1px solid rgba(255,0,0,.15);
+    border-radius: 8px;
+    text-decoration: none;
+    color: #fca5a5;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    transition: background .2s;
+  }
+  .video-link:hover { background: rgba(255,0,0,.12); }
+  .yt-icon { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ── BOOK REF ── */
+  .book-ref {
+    margin-top: 10px;
+    padding: 7px 12px;
+    background: rgba(0,212,170,.05);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .book-ref strong { color: var(--accent); }
+
+  /* ── TIMELINE / CONNECTOR ── */
+  .timeline-line {
+    border-left: 2px dashed var(--border);
+    margin-left: 12px;
+    padding-left: 24px;
+    margin-bottom: 48px;
+  }
+
+  /* ── BOSS CARD ── */
+  .boss-card {
+    background: linear-gradient(135deg, rgba(124,92,255,.08), rgba(0,212,170,.05));
+    border: 1px solid rgba(124,92,255,.3);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-top: 32px;
+  }
+  .boss-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .boss-icon { font-size: 24px; }
+  .boss-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #c4b5fd;
+  }
+  .boss-desc { font-size: 13px; color: #94a3b8; margin-bottom: 14px; }
+
+  /* ── LEGEND ── */
+  .legend {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+  }
+  .legend-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    margin-right: 8px;
+    color: var(--muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #94a3b8; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── CHECKBOX ── */
+  .check-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #64748b;
+    margin-top: 8px;
+  }
+  input[type=checkbox] {
+    accent-color: var(--accent);
+    width: 14px; height: 14px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 32px; }
+    .container { padding: 32px 16px; }
+    .lessons-grid { grid-template-columns: 1fr; }
+    .progress-strip { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Advanced Persistent Threat · Road Map</div>
+  <h1>APT · PEN-100</h1>
+  <p class="hero-sub">
+    Boshlang'ichdan professionalga — 9 ta daraja, real CTF mashqlari, Homework va YouTube videolar bilan.
+    Kitob: <em>Wil Allsopp — Advanced Penetration Testing</em>.
+  </p>
+  <div class="hero-tags">
+    <span class="tag green">🟢 Level 1–3 · Beginner</span>
+    <span class="tag">🟡 Level 4–6 · Intermediate</span>
+    <span class="tag red">🔴 Level 7–9 · Advanced</span>
+    <span class="tag cyan">📖 Kitob asosida</span>
+    <span class="tag purple">🎯 CTF + Real Scenario</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <span class="legend-title">Belgilar:</span>
+    <span class="legend-item"><span class="chip tool">tool</span> Asbob nomi</span>
+    <span class="legend-item"><span class="chip ctf">CTF</span> Mashq platformasi</span>
+    <span class="legend-item"><span class="chip hw">hw</span> Homework</span>
+    <span class="legend-item">🎬 YouTube video</span>
+    <span class="legend-item">📖 Kitob sahifasi</span>
+    <span class="legend-item">👾 Boss = Bob dars yakunlovchi CTF</span>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-strip">
+    <span class="progress-label">Umumiy progress</span>
+    <div class="bar-outer"><div class="bar-inner" style="width:0%"></div></div>
+    <span class="progress-stat">0 / 9 daraja</span>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PHASE 1 — ASOSLAR
+  ══════════════════════════════════════ -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-num">BOSQICH · 01</span>
+      <h2 class="phase-title">Poydevor — Muhit va Asoslar</h2>
+      <span class="phase-badge tag green">🟢 Beginner</span>
+    </div>
+
+    <div class="lessons-grid">
+
+      <!-- DARS 1 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 01</span>
+          <span class="lesson-title">Muhitni sozlash: Kali Linux + VM</span>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <p class="lesson-desc">
+          Virtual mashinani o'rnatish, Kali Linux sozlash, snapshot olish. Tarmoq rejimini to'g'ri tanlash (Host-Only / NAT).
+        </p>
+        <div class="section-block">
+          <div class="section-label">Asosiy tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">Virtualizatsiya</span>
+            <span class="chip">Hypervisor</span>
+            <span class="chip">Snapshot</span>
+            <span class="chip">NAT vs Host-Only</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Kerakli tools</div>
+          <div class="chip-list">
+            <span class="chip tool">VirtualBox</span>
+            <span class="chip tool">VMware</span>
+            <span class="chip tool">Kali Linux ISO</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF mashq</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Welcome</span>
+            <span class="chip ctf">TryHackMe — Linux Fundamentals 1</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Kali ustida 10 ta asosiy Linux buyruqni o'rgan</span>
+            <span class="chip hw">Metasploitable2 o'rnat</span>
+          </div>
+        </div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=B7tTQ272OHE" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          NetworkChuck — Kali Linux Setup for Beginners
+        </a>
+      </div>
+
+      <!-- DARS 2 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 02</span>
+          <span class="lesson-title">Tarmoq asoslari — TCP/IP, Portlar</span>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <p class="lesson-desc">
+          Penetration testing uchun muhim tarmoq protokollari: TCP handshake, UDP, portlar, IP manzillar, subnet. Nmap bilan tanishish.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Asosiy tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">OSI Model</span>
+            <span class="chip">TCP/IP</span>
+            <span class="chip">Port scanning</span>
+            <span class="chip">ICMP</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">nmap</span>
+            <span class="chip tool">Wireshark</span>
+            <span class="chip tool">netstat</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Networking Fundamentals</span>
+            <span class="chip ctf">TryHackMe — Nmap</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">nmap bilan local tarmoqni skan qil</span>
+            <span class="chip hw">Wireshark'da TCP handshake'ni ko'r</span>
+          </div>
+        </div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=qiQR5rTSshw" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          NetworkChuck — Computer Networking Full Course
+        </a>
+      </div>
+
+      <!-- DARS 3 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 03</span>
+          <span class="lesson-title">APT nima? — Hujum modeli</span>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <p class="lesson-desc">
+          Advanced Persistent Threat tushunchasi, traditional pentest va APT farqi. Kill Chain modeli. Allsopp kitobi: Kirish bobidan tayanch g'oyalar.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">APT vs Script Kiddie</span>
+            <span class="chip">Kill Chain</span>
+            <span class="chip">Payload</span>
+            <span class="chip">C2 (Command &amp; Control)</span>
+            <span class="chip">Lateral Movement</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Intro to Cybersecurity</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Kill Chain'ni chizib, 5 bosqichini tushuntir</span>
+            <span class="chip hw">Real APT hujumini (Stuxnet / SolarWinds) o'qi</span>
+          </div>
+        </div>
+        <div class="book-ref">
+          📖 <strong>Kitob:</strong> Introduction — "Coming Full Circle" va "APT" bo'limlari
+        </div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=18hyoV15hys" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          Edureka — Penetration Testing Full Course (10h)
+        </a>
+      </div>
+
+    </div><!-- /lessons-grid -->
+
+    <!-- BOSS -->
+    <div class="boss-card">
+      <div class="boss-header">
+        <span class="boss-icon">👾</span>
+        <span class="boss-title">BOSS CTF — Daraja 1</span>
+      </div>
+      <p class="boss-desc">
+        TryHackMe'da <strong>"Mr Robot CTF"</strong> yoki <strong>"Basic Pentesting"</strong> roomini hal qil. 
+        Nmap bilan port topib, zaiflikni aniqlash va reportda yozib ber.
+      </p>
+      <div class="chip-list">
+        <span class="chip ctf">TryHackMe — Basic Pentesting</span>
+        <span class="chip ctf">TryHackMe — Mr Robot CTF</span>
+      </div>
+    </div>
+  </div><!-- /phase 1 -->
+
+  <!-- ══════════════════════════════════════
+       PHASE 2 — PAYLOAD DELIVERY
+  ══════════════════════════════════════ -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-num">BOSQICH · 02</span>
+      <h2 class="phase-title">Payload Delivery — Hujumni Yetkazish</h2>
+      <span class="phase-badge tag green">🟢 Beginner+</span>
+    </div>
+
+    <div class="lessons-grid">
+
+      <!-- DARS 4 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 04</span>
+          <span class="lesson-title">VBA Macro — Yashirin Hujum (Ch.1)</span>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <p class="lesson-desc">
+          Microsoft Word/Excel VBA makrolari orqali payload yuborish. Nima uchun hali ham ishlaydi? AV bypass texnikasi.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">msfvenom</span>
+            <span class="chip tool">MS Word</span>
+            <span class="chip tool">VBScript</span>
+            <span class="chip tool">VirusTotal</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Phishing Analysis</span>
+            <span class="chip ctf">TryHackMe — Weaponization</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Oddiy VBA macro yoz (calc.exe ochsin)</span>
+            <span class="chip hw">VirusTotal'da detection rate tekshir</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.1:</strong> "Payload Delivery Part 1 — VBA Macro" (p.18–47)</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=aN_VNxEQfkU" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          HackerSploit — Metasploit Framework Complete Guide
+        </a>
+      </div>
+
+      <!-- DARS 5 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 05</span>
+          <span class="lesson-title">Social Engineering va Phishing (Ch.3)</span>
+          <span class="diff-badge diff-easy">Easy</span>
+        </div>
+        <p class="lesson-desc">
+          Odamlarni aldash orqali hujum. Spear phishing, pretexting, fizik media (USB) hujumlari. Nima uchun texnologiyadan ko'ra ko'proq ishlaydi.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">Spear Phishing</span>
+            <span class="chip">Pretexting</span>
+            <span class="chip">Vishing</span>
+            <span class="chip">USB Baiting</span>
+            <span class="chip">OSINT</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">GoPhish</span>
+            <span class="chip tool">SET (Social-Engineer Toolkit)</span>
+            <span class="chip tool">theHarvester</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Phishing Emails 1</span>
+            <span class="chip ctf">TryHackMe — OSINT</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">GoPhish bilan test kampaniya yarat</span>
+            <span class="chip hw">O'zingni OSINT qil (LinkedIn, Google dorking)</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.3 &amp; 8:</strong> "A Whole New Kind of Social Engineering" + "Advanced Social Engineering Concepts"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=s0RHGbMCj2A" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          John Hammond — Social Engineering Explained
+        </a>
+      </div>
+
+    </div>
+
+    <!-- BOSS -->
+    <div class="boss-card">
+      <div class="boss-header">
+        <span class="boss-icon">👾</span>
+        <span class="boss-title">BOSS CTF — Daraja 2</span>
+      </div>
+      <p class="boss-desc">
+        TryHackMe <strong>"Advent of Cyber"</strong> (Social Engineering kunlari) yoki HackTheBox <strong>"Phishing" challenge</strong>. 
+        Phishing email tahlil qil va C2 domenini top.
+      </p>
+      <div class="chip-list">
+        <span class="chip ctf">TryHackMe — Advent of Cyber (Day 1-5)</span>
+        <span class="chip ctf">TryHackMe — Phishing Analysis</span>
+      </div>
+    </div>
+  </div><!-- /phase 2 -->
+
+  <!-- ══════════════════════════════════════
+       PHASE 3 — C2 ASOSLARI
+  ══════════════════════════════════════ -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-num">BOSQICH · 03</span>
+      <h2 class="phase-title">Command &amp; Control — C2 Asoslari</h2>
+      <span class="phase-badge tag">🟡 Intermediate</span>
+    </div>
+
+    <div class="lessons-grid">
+
+      <!-- DARS 6 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 06</span>
+          <span class="lesson-title">C2 nima? — Asosiy infratuzilma (Ch.1)</span>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <p class="lesson-desc">
+          C2 serverni sozlash, agentlar bilan aloqa, listener va stager farqi. Metasploit handler bilan birinchi C2.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">Listener</span>
+            <span class="chip">Stager</span>
+            <span class="chip">Agent / Beacon</span>
+            <span class="chip">Reverse Shell</span>
+            <span class="chip">Bind Shell</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">Metasploit</span>
+            <span class="chip tool">msfconsole</span>
+            <span class="chip tool">Meterpreter</span>
+            <span class="chip tool">netcat</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Metasploit Introduction</span>
+            <span class="chip ctf">TryHackMe — Blue (MS17-010)</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Metasploitable2'da reverse shell ol</span>
+            <span class="chip hw">Meterpreter bilan fayl yuklash/yuklab olish</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.1:</strong> "Command and Control Part 1 — Basics and Essentials"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=9mC1zZ13bWs" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          The Cyber Mentor — Practical Ethical Hacking (Free Part 1)
+        </a>
+      </div>
+
+      <!-- DARS 7 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 07</span>
+          <span class="lesson-title">Kengaytirilgan C2 — Multi-host (Ch.2)</span>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <p class="lesson-desc">
+          Bir nechta xostlarni boshqarish, sessiyani saqlash, persistence. Allsopp kitobi Ch.2: Tadqiqot universitetiga hujum stsenariysida.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">Persistence</span>
+            <span class="chip">Session hijacking</span>
+            <span class="chip">Multi-session C2</span>
+            <span class="chip">Post-exploitation</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">Metasploit Armitage</span>
+            <span class="chip tool">Empire</span>
+            <span class="chip tool">Cobalt Strike (konsept)</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Post Exploitation Basics</span>
+            <span class="chip ctf">TryHackMe — Persistence</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Meterpreter persistence o'rnat (crontab/registry)</span>
+            <span class="chip hw">Armitage'da 2 ta VM'ni bir vaqtda boshqar</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.2:</strong> "Command and Control Part 2 — Advanced Attack Management"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=9Fsj_rup1fQ" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          IppSec — Post Exploitation Techniques
+        </a>
+      </div>
+
+    </div>
+
+    <!-- BOSS -->
+    <div class="boss-card">
+      <div class="boss-header">
+        <span class="boss-icon">👾</span>
+        <span class="boss-title">BOSS CTF — Daraja 3</span>
+      </div>
+      <p class="boss-desc">
+        HackTheBox <strong>"Blue"</strong> (EternalBlue / MS17-010) mashinasini hal qil. 
+        Meterpreter sessiyasini ol, administrator hashini dump qil, report yoz.
+      </p>
+      <div class="chip-list">
+        <span class="chip ctf">HackTheBox — Blue</span>
+        <span class="chip ctf">TryHackMe — Blue</span>
+      </div>
+    </div>
+  </div><!-- /phase 3 -->
+
+  <!-- ══════════════════════════════════════
+       PHASE 4 — EXPLOIT DEVELOPMENT
+  ══════════════════════════════════════ -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-num">BOSQICH · 04</span>
+      <h2 class="phase-title">Exploit va Client-Side Hujumlar</h2>
+      <span class="phase-badge tag">🟡 Intermediate</span>
+    </div>
+
+    <div class="lessons-grid">
+
+      <!-- DARS 8 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 08</span>
+          <span class="lesson-title">Client-Side Exploitlar (Ch.4)</span>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <p class="lesson-desc">
+          Browser va desktop zaifliklaridan foydalanish. Flash, Adobe, MS Office CVElar. Metasploit bilan integratsiya. Pharma stsenariysida amaliyot.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">CVE</span>
+            <span class="chip">Client-side exploit</span>
+            <span class="chip">Drive-by download</span>
+            <span class="chip">AV evasion</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">Metasploit</span>
+            <span class="chip tool">msfvenom</span>
+            <span class="chip tool">XOR encoder</span>
+            <span class="chip tool">Veil</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Vulnerability Research</span>
+            <span class="chip ctf">TryHackMe — CC: Exploit</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">CVEdetails'dan 2024 yil top 5 CVE'ni tahlil qil</span>
+            <span class="chip hw">msfvenom bilan encoded payload yarat, AV bypass qil</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.4:</strong> "Payload Delivery Part IV — Client-Side Exploits" + "C2 Part IV — Metasploit Integration"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=CmF9sEyKZNo" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          HackerSploit — AV Evasion with Veil Framework
+        </a>
+      </div>
+
+      <!-- DARS 9 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 09</span>
+          <span class="lesson-title">HTA va Ransomware Simulatsiyasi (Ch.5-6)</span>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <p class="lesson-desc">
+          HTML Application (.hta) fayllari orqali hujum. Ransomware qanday ishlaydi — shifrlash oqimi. Tor orqali yashirin C2 yaratish.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">HTA (HTML Application)</span>
+            <span class="chip">Ransomware mechanics</span>
+            <span class="chip">XOR/AES encryption</span>
+            <span class="chip">Tor Hidden Service</span>
+            <span class="chip">Covert C2</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">mshta.exe</span>
+            <span class="chip tool">Tor</span>
+            <span class="chip tool">Python crypto libs</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Ransomware Responder</span>
+            <span class="chip ctf">TryHackMe — Anonymous</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Python bilan fayllarni XOR bilan shifirla/ochil</span>
+            <span class="chip hw">Ransomware oqimini diagrammada ko'rsat</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.5-6:</strong> "Ransomware Simulation" + "HTA Payload Delivery"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=TbBMxgpxdGY" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          John Hammond — How Ransomware Works (Technical Deep Dive)
+        </a>
+      </div>
+
+    </div>
+
+    <!-- BOSS -->
+    <div class="boss-card">
+      <div class="boss-header">
+        <span class="boss-icon">👾</span>
+        <span class="boss-title">BOSS CTF — Daraja 4</span>
+      </div>
+      <p class="boss-desc">
+        TryHackMe <strong>"Ice"</strong> mashinasi (CVE-2004-1561 — Icecast exploit). 
+        Meterpreter sessiya, process migration, privilege escalation, hash dump.
+      </p>
+      <div class="chip-list">
+        <span class="chip ctf">TryHackMe — Ice</span>
+        <span class="chip ctf">TryHackMe — Blaster</span>
+      </div>
+    </div>
+  </div><!-- /phase 4 -->
+
+  <!-- ══════════════════════════════════════
+       PHASE 5 — PRIVILEGE ESCALATION
+  ══════════════════════════════════════ -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-num">BOSQICH · 05</span>
+      <h2 class="phase-title">Privilege Escalation — Huquqlarni Oshirish</h2>
+      <span class="phase-badge tag">🟡 Intermediate</span>
+    </div>
+
+    <div class="lessons-grid">
+
+      <!-- DARS 10 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 10</span>
+          <span class="lesson-title">Windows PrivEsc (Ch.6)</span>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <p class="lesson-desc">
+          Windows tizimida oddiy foydalanuvchidan SYSTEM/Administrator bo'lish. DLL hijacking, UAC bypass, unquoted service path, token impersonation.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">DLL Hijacking</span>
+            <span class="chip">UAC Bypass</span>
+            <span class="chip">Unquoted Service Path</span>
+            <span class="chip">Token Impersonation</span>
+            <span class="chip">AlwaysInstallElevated</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">WinPEAS</span>
+            <span class="chip tool">PowerUp.ps1</span>
+            <span class="chip tool">Dependency Walker</span>
+            <span class="chip tool">Metasploit getsystem</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Windows PrivEsc</span>
+            <span class="chip ctf">TryHackMe — Steel Mountain</span>
+            <span class="chip ctf">TryHackMe — Alfred</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">WinPEAS output'ini tahlil qilib, 3 ta zaiflik top</span>
+            <span class="chip hw">Unquoted service path exploit qil</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.6:</strong> "Privilege Escalation in Microsoft Windows"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=uTcrbNBcoxQ" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          The Cyber Mentor — Windows Privilege Escalation for Beginners
+        </a>
+      </div>
+
+      <!-- DARS 11 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 11</span>
+          <span class="lesson-title">Linux PrivEsc</span>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <p class="lesson-desc">
+          Linux tizimida root olish. SUID/GUID, sudo misconfigurations, cron jobs, kernel exploits, PATH manipulation.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">SUID / SGID</span>
+            <span class="chip">Sudo Misconfig</span>
+            <span class="chip">Cron Jobs</span>
+            <span class="chip">PATH Hijacking</span>
+            <span class="chip">Kernel Exploit</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">LinPEAS</span>
+            <span class="chip tool">GTFOBins</span>
+            <span class="chip tool">linuxprivchecker.py</span>
+            <span class="chip tool">pspy</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Linux PrivEsc</span>
+            <span class="chip ctf">TryHackMe — Kenobi</span>
+            <span class="chip ctf">TryHackMe — Relevant</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">GTFOBins'dan 5 ta SUID exploit tekshir</span>
+            <span class="chip hw">Sudo -l orqali misconfig top</span>
+          </div>
+        </div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=ZTwoal8GaQo" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          The Cyber Mentor — Linux Privilege Escalation for Beginners
+        </a>
+      </div>
+
+    </div>
+
+    <!-- BOSS -->
+    <div class="boss-card">
+      <div class="boss-header">
+        <span class="boss-icon">👾</span>
+        <span class="boss-title">BOSS CTF — Daraja 5</span>
+      </div>
+      <p class="boss-desc">
+        HackTheBox <strong>"Bastard"</strong> yoki TryHackMe <strong>"HackPark"</strong>. 
+        Low-privilege shell ol → PrivEsc → SYSTEM/root → flag.txt.
+      </p>
+      <div class="chip-list">
+        <span class="chip ctf">TryHackMe — HackPark</span>
+        <span class="chip ctf">HackTheBox — Bastard (IppSec video bilan)</span>
+      </div>
+    </div>
+  </div><!-- /phase 5 -->
+
+  <!-- ══════════════════════════════════════
+       PHASE 6 — LATERAL MOVEMENT & PIVOTING
+  ══════════════════════════════════════ -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-num">BOSQICH · 06</span>
+      <h2 class="phase-title">Lateral Movement — Tarmoqda Harakatlanish</h2>
+      <span class="phase-badge tag">🟡 Intermediate</span>
+    </div>
+
+    <div class="lessons-grid">
+
+      <!-- DARS 12 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 12</span>
+          <span class="lesson-title">Pivoting va Tunneling</span>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <p class="lesson-desc">
+          Ichki tarmoqqa kirish uchun hujum qilingan mashinadan o'tish. SSH tunneling, SOCKS proxy, Chisel, ligolo. Allsopp Ch.9 modeli.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">Pivoting</span>
+            <span class="chip">Port Forwarding</span>
+            <span class="chip">SOCKS Proxy</span>
+            <span class="chip">Double pivot</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">Chisel</span>
+            <span class="chip tool">SSH -L / -R / -D</span>
+            <span class="chip tool">ligolo-ng</span>
+            <span class="chip tool">proxychains</span>
+            <span class="chip tool">Meterpreter route</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Wreath (Pivoting Network)</span>
+            <span class="chip ctf">TryHackMe — Pivoting</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Chisel bilan 3-hops pivoting qil</span>
+            <span class="chip hw">proxychains orqali nmap skan o'tkaz</span>
+          </div>
+        </div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=OsFpbr8WfJk" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          IppSec — Pivoting and Tunneling Explained
+        </a>
+      </div>
+
+      <!-- DARS 13 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 13</span>
+          <span class="lesson-title">Active Directory Hujumlari</span>
+          <span class="diff-badge diff-medium">Medium</span>
+        </div>
+        <p class="lesson-desc">
+          Korporativ tarmoqning asosi — AD. LLMNR poisoning, Pass-the-Hash, Kerberoasting, Golden Ticket. BloodHound bilan attack path topish.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">LLMNR Poisoning</span>
+            <span class="chip">Pass-the-Hash</span>
+            <span class="chip">Kerberoasting</span>
+            <span class="chip">Golden Ticket</span>
+            <span class="chip">DCSync</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">BloodHound</span>
+            <span class="chip tool">Responder</span>
+            <span class="chip tool">Impacket</span>
+            <span class="chip tool">mimikatz</span>
+            <span class="chip tool">CrackMapExec</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Active Directory Basics</span>
+            <span class="chip ctf">TryHackMe — Attacktive Directory</span>
+            <span class="chip ctf">HackTheBox — Forest</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Local AD lab qur (Windows Server + 2 ta Windows 10)</span>
+            <span class="chip hw">BloodHound bilan attack path topib, report yoz</span>
+          </div>
+        </div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=pKtDpQ9YBWM" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          The Cyber Mentor — Active Directory Attacks (Full AD Lab)
+        </a>
+      </div>
+
+    </div>
+
+    <!-- BOSS -->
+    <div class="boss-card">
+      <div class="boss-header">
+        <span class="boss-icon">👾</span>
+        <span class="boss-title">BOSS CTF — Daraja 6</span>
+      </div>
+      <p class="boss-desc">
+        TryHackMe <strong>"Wreath"</strong> (to'liq pivoting network) yoki HackTheBox <strong>"Forest"</strong> (AD, Kerberoasting, DCSync). 
+        Domain Admin olish va har bir qadam uchun writeup yoz.
+      </p>
+      <div class="chip-list">
+        <span class="chip ctf">TryHackMe — Wreath</span>
+        <span class="chip ctf">HackTheBox — Forest</span>
+      </div>
+    </div>
+  </div><!-- /phase 6 -->
+
+  <!-- ══════════════════════════════════════
+       PHASE 7 — ADVANCED C2 & DNS
+  ══════════════════════════════════════ -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-num">BOSQICH · 07</span>
+      <h2 class="phase-title">Ilg'or C2 — DNS Tunneling &amp; Creeper Box</h2>
+      <span class="phase-badge tag red">🔴 Advanced</span>
+    </div>
+
+    <div class="lessons-grid">
+
+      <!-- DARS 14 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 14</span>
+          <span class="lesson-title">DNS orqali C2 (Ch.3)</span>
+          <span class="diff-badge diff-hard">Hard</span>
+        </div>
+        <p class="lesson-desc">
+          DNS protokolini C2 uchun ishlatish — eng yashirin usullardan biri. DNS TXT/A/CNAME record'lar orqali buyruq yuborish va natija olish.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">DNS Tunneling</span>
+            <span class="chip">DNS C2 channel</span>
+            <span class="chip">Covert channel</span>
+            <span class="chip">Exfiltration via DNS</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">dnscat2</span>
+            <span class="chip tool">iodine</span>
+            <span class="chip tool">Custom Python DNS server</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — DNS Manipulation</span>
+            <span class="chip ctf">TryHackMe — Wireshark (DNS filter)</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">dnscat2 bilan VM ichida DNS C2 sozla</span>
+            <span class="chip hw">Wireshark'da DNS tunnel traffic'ni aniqlash</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.3:</strong> "Command and Control Part III — Advanced Channels and Data Exfiltration"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=Gh0sweT-G30" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          LiveOverflow — DNS Tunneling &amp; Covert Channels
+        </a>
+      </div>
+
+      <!-- DARS 15 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 15</span>
+          <span class="lesson-title">Creeper Box — Fizik Qurilma (Ch.6)</span>
+          <span class="diff-badge diff-hard">Hard</span>
+        </div>
+        <p class="lesson-desc">
+          Raspberry Pi asosida yashirin C2 qurilmasi. 3G/4G orqali ulanish, WiFi keylogger, uzoq muddatli kirishga egalik. Real pentest stsenariysida.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">Physical implant</span>
+            <span class="chip">Rogue AP</span>
+            <span class="chip">Keylogger (HW)</span>
+            <span class="chip">Long-term persistence</span>
+            <span class="chip">Cellular C2</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Hardware</div>
+          <div class="chip-list">
+            <span class="chip tool">Raspberry Pi 3/4</span>
+            <span class="chip tool">USB 3G/4G dongle</span>
+            <span class="chip tool">WiFi adapter (monitor mode)</span>
+            <span class="chip tool">KeyGrabber</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Wifi Hacking 101</span>
+            <span class="chip ctf">TryHackMe — Corridor (physical security)</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Raspberry Pi'da reverse SSH server sozla</span>
+            <span class="chip hw">Creeper Box kontseptsiyasini 1 sahifali dizayn doc yoz</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.6:</strong> "Command and Control Part VI — The Creeper Box"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=7Pz0_-m0sMg" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          Hak5 — Raspberry Pi Hacking Projects
+        </a>
+      </div>
+
+    </div>
+
+    <!-- BOSS -->
+    <div class="boss-card">
+      <div class="boss-header">
+        <span class="boss-icon">👾</span>
+        <span class="boss-title">BOSS CTF — Daraja 7</span>
+      </div>
+      <p class="boss-desc">
+        HackTheBox <strong>"Resolute"</strong> yoki <strong>"Blackfield"</strong> — DNS misconfigs + AD exploitation. 
+        IppSec videosi bilan parallel ishlang, lekin avval o'zingiz urinib ko'ring.
+      </p>
+      <div class="chip-list">
+        <span class="chip ctf">HackTheBox — Resolute</span>
+        <span class="chip ctf">HackTheBox — Blackfield</span>
+      </div>
+    </div>
+  </div><!-- /phase 7 -->
+
+  <!-- ══════════════════════════════════════
+       PHASE 8 — DATA EXFIL & STEALTH
+  ══════════════════════════════════════ -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-num">BOSQICH · 08</span>
+      <h2 class="phase-title">Ma'lumot Chiqarish &amp; Stealth Texnikalar</h2>
+      <span class="phase-badge tag red">🔴 Advanced</span>
+    </div>
+
+    <div class="lessons-grid">
+
+      <!-- DARS 16 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 16</span>
+          <span class="lesson-title">Avtonom Data Exfiltration (Ch.7)</span>
+          <span class="diff-badge diff-hard">Hard</span>
+        </div>
+        <p class="lesson-desc">
+          Maxfiy ma'lumotlarni aniqlab, avtomatik ravishda chiqarish. Encrypted channels, stenografiya, timing attacks. Himoyalanganlar uni qanday aniqlaydi.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">Data Exfiltration</span>
+            <span class="chip">Steganography</span>
+            <span class="chip">Encrypted channels</span>
+            <span class="chip">DLP bypass</span>
+            <span class="chip">USB exfil</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">steghide</span>
+            <span class="chip tool">Exiftool</span>
+            <span class="chip tool">Custom Python scripts</span>
+            <span class="chip tool">netcat encrypt</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — Exfiltration (Exfil)</span>
+            <span class="chip ctf">TryHackMe — Steg (Steganography)</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Rasm ichiga fayl yashir (steghide)</span>
+            <span class="chip hw">DNS orqali faylni chiqarish scriptini yoz</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.7:</strong> "C2 Part VII — Advanced Autonomous Data Exfiltration"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=N6RBwH3dRJA" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          John Hammond — Data Exfiltration Techniques
+        </a>
+      </div>
+
+      <!-- DARS 17 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 17</span>
+          <span class="lesson-title">AV/EDR Bypass — Zamonaviy Usullar</span>
+          <span class="diff-badge diff-hard">Hard</span>
+        </div>
+        <p class="lesson-desc">
+          Zamonaviy Antivirus va EDR tizimlarini aylanib o'tish. Process hollowing, AMSI bypass, obfuscation, living-off-the-land (LOLBins).
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">Process Hollowing</span>
+            <span class="chip">AMSI Bypass</span>
+            <span class="chip">LOLBins</span>
+            <span class="chip">Reflective DLL</span>
+            <span class="chip">Shellcode injection</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">Donut</span>
+            <span class="chip tool">Scarecrow</span>
+            <span class="chip tool">Nimcrypt2</span>
+            <span class="chip tool">PowerShell obfuscation</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — AV Evasion: Shellcode</span>
+            <span class="chip ctf">TryHackMe — Obfuscation Principles</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">AMSI bypass PoC yoz (PowerShell)</span>
+            <span class="chip hw">Windows Defender'ni LOLBin bilan aylanib o't</span>
+          </div>
+        </div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=F_BvtXzH4a4" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          The Cyber Mentor — AV Evasion Techniques 2024
+        </a>
+      </div>
+
+    </div>
+
+    <!-- BOSS -->
+    <div class="boss-card">
+      <div class="boss-header">
+        <span class="boss-icon">👾</span>
+        <span class="boss-title">BOSS CTF — Daraja 8</span>
+      </div>
+      <p class="boss-desc">
+        HackTheBox <strong>"Offshore"</strong> Pro Lab (yoki HackTheBox — Dante Pro Lab boshlang'ich bosqichlari). 
+        To'liq kill chain: Recon → Exploit → Privesc → Lateral Move → Exfil.
+      </p>
+      <div class="chip-list">
+        <span class="chip ctf">HackTheBox — Offshore Pro Lab (first 5 machines)</span>
+        <span class="chip ctf">TryHackMe — Wreath (complete)</span>
+      </div>
+    </div>
+  </div><!-- /phase 8 -->
+
+  <!-- ══════════════════════════════════════
+       PHASE 9 — FINAL: FULL APT SIMULATION
+  ══════════════════════════════════════ -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-num">BOSQICH · 09</span>
+      <h2 class="phase-title">🏆 Final — To'liq APT Simulatsiyasi + Reporting</h2>
+      <span class="phase-badge tag red">🔴 Expert</span>
+    </div>
+
+    <div class="lessons-grid">
+
+      <!-- DARS 18 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 18</span>
+          <span class="lesson-title">OSINT va Reconnaissance (Ch.7)</span>
+          <span class="diff-badge diff-hard">Hard</span>
+        </div>
+        <p class="lesson-desc">
+          Hujumdan oldin to'liq ma'lumot yig'ish. Google Dorking, Shodan, WHOIS, LinkedIn, Maltego. Nation-state OSINT modeli (Ch.9 — Korea).
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">Shodan</span>
+            <span class="chip tool">Maltego</span>
+            <span class="chip tool">theHarvester</span>
+            <span class="chip tool">recon-ng</span>
+            <span class="chip tool">Google Dorks</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">CTF</div>
+          <div class="chip-list">
+            <span class="chip ctf">TryHackMe — OSINT: Sakura Room</span>
+            <span class="chip ctf">TryHackMe — Google Dorking</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">Shodan'da 3 ta zaif qurilma top (etik chegarada)</span>
+            <span class="chip hw">Bir kompaniya uchun to'liq OSINT hisobot yoz</span>
+          </div>
+        </div>
+        <div class="book-ref">📖 <strong>Kitob Ch.7 &amp; 9:</strong> "War Games OSINT" + "Northern Exposure"</div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=qwA6MmbeGNo" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          TCM Security — OSINT Fundamentals (Full Course Free)
+        </a>
+      </div>
+
+      <!-- DARS 19 -->
+      <div class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num">DARS 19</span>
+          <span class="lesson-title">Pentest Reporting — Professional Hisobot</span>
+          <span class="diff-badge diff-hard">Hard</span>
+        </div>
+        <p class="lesson-desc">
+          Professional pentest hisoboti yozish. Executive summary, texnik topilmalar, risk baholash, remediatsiya tavsiyalari. Real dunyoda bu eng muhim qism.
+        </p>
+        <div class="section-block">
+          <div class="section-label">Tushunchalar</div>
+          <div class="chip-list">
+            <span class="chip">Executive Summary</span>
+            <span class="chip">CVSS Scoring</span>
+            <span class="chip">Risk Matrix</span>
+            <span class="chip">Remediation Steps</span>
+            <span class="chip">Proof of Concept</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Tools</div>
+          <div class="chip-list">
+            <span class="chip tool">Dradis</span>
+            <span class="chip tool">Pwndoc</span>
+            <span class="chip tool">Obsidian (notes)</span>
+            <span class="chip tool">Cherry Tree</span>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-label">Homework</div>
+          <div class="chip-list">
+            <span class="chip hw">TCM Security sample pentest report'ni o'rgan</span>
+            <span class="chip hw">O'zingning bitta CTF'ingiz uchun to'liq report yoz</span>
+          </div>
+        </div>
+        <a class="video-link" href="https://www.youtube.com/watch?v=Yhla3yezOLU" target="_blank">
+          <svg class="yt-icon" viewBox="0 0 24 24" fill="#ff4444"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-2 .5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          TCM Security — Writing a Pentest Report
+        </a>
+      </div>
+
+    </div>
+
+    <!-- FINAL BOSS -->
+    <div class="boss-card" style="border-color: rgba(255,92,138,.4); background: linear-gradient(135deg, rgba(255,92,138,.08), rgba(124,92,255,.05));">
+      <div class="boss-header">
+        <span class="boss-icon">🏆</span>
+        <span class="boss-title" style="color: #fb7185;">FINAL BOSS — To'liq APT Kill Chain</span>
+      </div>
+      <p class="boss-desc">
+        HackTheBox <strong>Pro Lab "Offshore"</strong> yoki TryHackMe <strong>"Advanced"</strong> trekidagi mashinalarni yechib, 
+        to'liq professional pentest hisoboti yozing. Barcha 9 bosqich texnikasi ishlatilsin.
+        Bu sizning portfolioyingiz bo'ladi.
+      </p>
+      <div class="chip-list">
+        <span class="chip ctf">HackTheBox — Offshore Pro Lab</span>
+        <span class="chip ctf">VulnHub — Kioptrix Series (1–5)</span>
+        <span class="chip hw">Professional PDF Report (Executive + Technical)</span>
+        <span class="chip hw">Kill Chain diagrammasi + Timeline</span>
+      </div>
+    </div>
+
+  </div><!-- /phase 9 -->
+
+  <!-- RESOURCE STRIP -->
+  <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px 32px; margin-top: 16px;">
+    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 20px; color: var(--accent);">📚 Qo'shimcha Resurslar</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;">
+
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px;">🎯 PLATFORMA</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">TryHackMe</div>
+        <div style="font-size: 12px; color: #94a3b8;">tryhackme.com — Beginner-friendly, bepul</div>
+      </div>
+
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px;">🎯 PLATFORMA</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">HackTheBox</div>
+        <div style="font-size: 12px; color: #94a3b8;">hackthebox.com — Intermediate+, real scenarios</div>
+      </div>
+
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px;">📺 YOUTUBE</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">IppSec</div>
+        <div style="font-size: 12px; color: #94a3b8;">HTB walkthrough + thought process</div>
+      </div>
+
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px;">📺 YOUTUBE</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">The Cyber Mentor</div>
+        <div style="font-size: 12px; color: #94a3b8;">Practical hacking, OSCP prep, AD attacks</div>
+      </div>
+
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px;">📺 YOUTUBE</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">John Hammond</div>
+        <div style="font-size: 12px; color: #94a3b8;">CTF, malware analysis, wide range</div>
+      </div>
+
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px;">📚 KITOB</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">Allsopp — Advanced Pentest</div>
+        <div style="font-size: 12px; color: #94a3b8;">Asosiy manba — 9 ta real-world stsenariy</div>
+      </div>
+
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px;">🛠 ASBOB</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">GTFOBins</div>
+        <div style="font-size: 12px; color: #94a3b8;">gtfobins.github.io — PrivEsc reference</div>
+      </div>
+
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px;">🛠 ASBOB</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px;">HackTricks</div>
+        <div style="font-size: 12px; color: #94a3b8;">book.hacktricks.xyz — to'liq pentest cheatsheet</div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  <p>APT · PEN-100 Road Map &nbsp;·&nbsp; Wil Allsopp kitobiga asoslangan &nbsp;·&nbsp; O'zbek tilida</p>
+  <p style="margin-top: 6px; font-size: 11px;">Faqat etik va qonuniy maqsadlarda foydalaning · Ruxsatsiz tizimlarga hujum qilish taqiqlanadi</p>
+</div>
+
+</body>
+</html>
